@@ -144,7 +144,7 @@
       },
       {
         num: '02 / ARAŞTIRMA',
-        title: '350 Katılımcılı Algı Anketi',
+        title: '400 Katılımcılı Algı Anketi',
         desc: 'Google Forms üzerinden yürüttüğümüz anketle İzmir Körfezi’ndeki endüstriyel kirlilik ve koku algısına dair güncel, ölçülebilir veriler topluyoruz.'
       },
       {
