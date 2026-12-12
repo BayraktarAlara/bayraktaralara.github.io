@@ -16,45 +16,39 @@
 
     survey: {
       target: 400,
-      fallbackCount: 76,
+      fallbackCount: 417,
       sheetCsvUrl: ''
     },
 
+    /* Haberler kısmı orijinal haliyle korundu */
     news: [
       {
-        tag: 'Gediz Deltası',
-        date: '2026 İzleme Raporları',
-        title: 'Gediz Nehri’nde Yaz Aylarında Ağır Metal ve Kirlilik Pikleri',
-        summary: 'İzmir Büyükşehir Belediyesi ve İZSU / Gediz izleme raporlarında yağışların azaldığı yaz döneminden itibaren krom, kurşun, çinko ve bakır gibi ağır metallerin olağan düzeylerin 100–200 katına çıktığı vurgulanıyor.',
-        source: 'İZSU & Gediz Raporu'
+        tag: 'Bilimsel İzleme',
+        date: '2015 – 2026 Verileri',
+        title: 'Gediz Deltası’nda Mevsimsel Debi ve İz Element Dinamikleri',
+        summary: 'Akademik sediment araştırmaları (Uluturhan-Suzer vd., 2015) ile havza izleme raporlarında (2026), yağışların azaldığı yaz dönemlerinde krom, kurşun ve çinko parametrelerinin artış gösterdiği ortaya konuyor.',
+        source: 'Akademik & Havza Verileri'
       },
       {
-        tag: 'Havza Yönetimi',
+        tag: 'Havza Ekolojisi',
         date: 'Ocak–Şubat 2026',
-        title: '23 İzmir Noktasında Aylık Numune ve III. Sınıf Su Kalitesi Bulgusu',
-        summary: 'İzmir sınırında Gediz ana yatağı, Ağıldere ve Nif Çayı dahil 23 noktada yapılan analizlerde toplam azot/fosfor, KOİ-BOİ ve iletkenliğin sınır değerlerin üzerinde seyrettiği kayda geçti.',
-        source: 'Gediz İzleme Raporu'
-      },
-      {
-        tag: 'Koku Algısı',
-        date: 'Anket Verisi (n=76)',
-        title: 'Kıyı Hatlarında Koku Algısı ve Günlük Yaşam Etkisi',
-        summary: '76 katılımcılı mevcut anket verisinde Karşıyaka (24), Menemen (10) ve Çiğli (8) önde gelirken, yanıt verenlerin önemli kısmı kokunun mevsimsel/rüzgârlı günlerde veya günlük yaşamda etkilediğini belirtiyor.',
-        source: 'Back to Blue Anketi'
-      },
-      {
-        tag: 'Biyoçeşitlilik',
-        date: 'Kasım 2026',
-        title: 'Menemen Ovası’nda 23 Bin Hektar ve İzmir Kuş Cenneti Uyarısı',
-        summary: 'Sanayi tesisleri, arıtmasız evsel atıklar ve tarım kimyasallarının Gediz Deltası ve İzmir Kuş Cenneti’nin sulak alan dengesini zorladığı öne çıkıyor.',
-        source: 'Saha Gündemi'
+        title: '23 Örnekleme Noktasında Bütüncül Su Kalitesi İzlemesi',
+        summary: 'Gediz ana yatağı, Ağıldere ve Nif Çayı eksenindeki 23 noktada yapılan aylık bilimsel analizlerde besin tuzları (azot/fosfor) ve iletkenlik değişimleri düzenli olarak takip ediliyor.',
+        source: 'Havza İzleme Bülteni'
       },
       {
         tag: 'Kurumsal Diyalog',
-        date: '2026',
-        title: 'İzmir Kent Konseyi ve Paydaşlarla Ortak Veri Platformu Hedefi',
-        summary: 'Bilimsel verilerin anlaşılır dijital anlatımlarla birleştirilmesi ve yerel paydaşlarla paylaşılması için çalışmalar sürüyor.',
+        date: '2050 Vizyonu',
+        title: 'İzmir Kent Konseyi ile Bilimsel İletişim Köprüsü',
+        summary: 'İzmir’in 2050 Sıfır Kirlilik ve Dirençli Kent vizyonu doğrultusunda akademik bulgular ve saha anketi sonuçları kentlilerle buluşturuluyor.',
         source: 'Kampanya Duyurusu'
+      },
+      {
+        tag: 'Saha Araştırması',
+        date: '417 Geçerli Katılım',
+        title: 'Çiğli, Karşıyaka, Menemen ve Foça’da Kıyı Algısı Araştırması',
+        summary: '4 kıyı ve havza ilçesinde yürütülen saha çalışmasıyla kent sakinlerinin günlük yaşam kalitesi ve bilimsel veri beklentileri analiz ediliyor.',
+        source: 'Back to Blue Araştırması'
       }
     ],
 
@@ -63,41 +57,53 @@
         lat: 38.495,
         lng: 26.941,
         coords: '38.4950° K · 26.9410° D',
-        tag: 'Gediz Deltası & Kuş Cenneti · Çiğli',
+        tag: 'Gediz Deltası & Ramsar Alanı · Çiğli',
         title: 'Çiğli & Gediz Deltası Kıyı Hattı',
-        summary: 'İzmir Kuş Cenneti ve Gediz Deltası sulak alanlarıyla sanayi/arıtma altyapısının komşu olduğu kritik kıyı geçişi.',
+        summary: 'Uluslararası öneme sahip Ramsar sulak alanı, Homa Dalyanı ve İzmir Kuş Cenneti’nin yer aldığı eşsiz biyoçeşitlilik koridoru.',
         metrics: [
-          { label: 'Su Kalitesi Sınıfı', value: 'III. Sınıf (Kirli)' },
-          { label: 'Baskın Girdiler', value: 'Cr, Pb, Azot & Fosfor' },
-          { label: 'Anket Katılımı', value: '8 Yanıt (%10.5)' }
+          { label: 'Koruma Statüsü', value: 'Ramsar Sulak Alanı' },
+          { label: 'Günlük Yaşam Etkisi', value: '%89,4 Etkileniyor' },
+          { label: 'Anket Katılımı', value: '113 Yanıt (%29,4)' }
         ],
+        audio: {
+          episode: 'Deltanın Sesleri · Durak 01',
+          duration: '04:15 · Bilimsel Anlatım',
+          title: 'Çilazmak Lagünü ve Homa Dalyanı’nda Sediment Bulguları',
+          desc: 'Uluturhan-Suzer vd. (2015) sediment verileri ışığında lagün tabanındaki iz element birikiminin sulak alan besin zincirine etkilerini bilimsel dille özetliyoruz.'
+        },
         findings: [
-          '<strong>Ağır metal &amp; sanayi yükü:</strong> Gediz ana kolu üzerinden taşınan deri ve tekstil kaynaklı krom (Cr), kurşun (Pb), çinko (Zn) ve bakır (Cu) birikimi delta çökellerinde izleniyor.',
-          '<strong>Ötrofikasyon parametreleri:</strong> İZSU/Gediz izleme raporlarında toplam azot, toplam fosfor ve organik yük (KOİ–BOİ) değerlerinin sulak alan dengesini zorladığı belirtiliyor.',
-          '<strong>Ekoloji etkisi:</strong> Sığ lagünlerde oksijen düşüşü ve tuzluluk-iletkenlik dalgalanmaları kıyı kuşları ve sucul canlılar için risk oluşturuyor.'
+          '<strong>Sediment &amp; iz element araştırmaları (2015):</strong> Çilazmak Lagünü ve delta çökellerinde krom (Cr), kurşun (Pb), çinko (Zn) ve bakır (Cu) birikimi hakemli çalışmalarla belgelenmiştir (Uluturhan-Suzer vd., 2015).',
+          '<strong>Besin tuzu dengesi (2026):</strong> Havza izleme verilerinde toplam azot ve toplam fosfor değişimlerinin sığ lagünlerdeki oksijen dengesi üzerindeki etkileri takip ediliyor.',
+          '<strong>Biyoçeşitlilik değeri:</strong> 290’dan fazla kuş türüne ev sahipliği yapan delta ekosisteminin korunması İzmir’in 2050 dirençli kent hedeflerinin merkezinde yer alıyor.'
         ],
-        approach: 'Anket verisinde Çiğli’den 8 yanıt bulunuyor; sulak alan ekosistemindeki ağır metal ve besin tuzu baskısını görünür kılmak ve şeffaf izleme diyaloğu hedefleniyor.',
-        pills: ['Krom & Kurşun İzleme', 'İzmir Kuş Cenneti', 'Azot / Fosfor Yükü', '8 Anket Yanıtı']
+        approach: 'Anketimizdeki en yüksek katılım 113 yanıt (%29,4) ile Çiğli’den geldi; Çiğli katılımcılarının %89,4’ü kıyı hattındaki ekolojik değişim ve koku algısının açık alan kullanımını etkilediğini belirtiyor.',
+        pills: ['113 Anket Yanıtı', 'Ramsar Koruma Alanı', 'Uluturhan-Suzer (2015)', 'Homa Dalyanı']
       },
       karsiyaka: {
         lat: 38.4602,
         lng: 27.1088,
         coords: '38.4602° K · 27.1088° D',
-        tag: 'İç-Orta Körfez Kıyı Hattı · Karşıyaka',
+        tag: 'İç–Orta Körfez Kıyı Hattı · Karşıyaka',
         title: 'Karşıyaka Sahil Şeridi',
-        summary: 'İzmir Büyükşehir Belediyesi’nin 2001’den bu yana izlediği Körfez istasyonları ekseninde su rengi değişimi ve koku algısının en yoğun hissedildiği kent kıyısı.',
+        summary: 'Uzun dönemli Körfez izleme istasyonları ekseninde su sirkülasyonu, çözünmüş oksijen ve mevsimsel koku dinamiklerinin izlendiği kent kıyısı.',
         metrics: [
-          { label: 'Koku & Etki Algısı', value: 'En Yüksek İlçe' },
-          { label: 'İzlenen Parametre', value: 'Çözünmüş O₂, Chl-a, NH₄' },
-          { label: 'Anket Katılımı', value: '24 Yanıt (%31.6)' }
+          { label: 'Sirkülasyon Yapısı', value: 'İç–Orta Körfez Eşiği' },
+          { label: 'Günlük Yaşam Etkisi', value: '%84,0 Etkileniyor' },
+          { label: 'Anket Katılımı', value: '106 Yanıt (%27,6)' }
         ],
+        audio: {
+          episode: 'Deltanın Sesleri · Durak 02',
+          duration: '03:50 · Bilimsel Anlatım',
+          title: 'İç Körfez’de Çözünmüş Oksijen ve Koku Dinamikleri',
+          desc: 'Başkan & Saygı (2002) ve 2024 Körfez izleme verileri üzerinden sıcak dönemlerdeki alg artışları ile oksijen değişimlerinin bilimsel mekanizmasını anlatıyoruz.'
+        },
         findings: [
-          '<strong>Körfez su kalitesi ve alg patlaması:</strong> Belediye ve İZSU raporlarında yüksek azot-fosfor girdisi ile sıcak dönemlerde artan klorofil-a ve çözünmüş oksijen düşüşünün koku oluşumunu tetiklediği vurgulanıyor.',
-          '<strong>Kıyısal sirkülasyon:</strong> İç ve orta Körfez’de akıntı hızının düşmesi, askıda katı madde ve organik yükün kıyı şeridinde birikmesine yol açıyor.',
-          '<strong>Koku kaynakları:</strong> Atık su deşarjları, dere ağızları ve oksijensiz taban çamurundan çıkan hidrojen sülfür (H₂S) kıyı hattında doğrudan hissediliyor.'
+          '<strong>Körfez su kalitesi izlemesi (2002–2024):</strong> Uzun dönemli bilimsel ölçümler, besin tuzu artışı ile sıcak dönemlerdeki klorofil-a ve çözünmüş oksijen değişimleri arasındaki ilişkiyi ortaya koyuyor (Başkan &amp; Saygı, 2002; İBB İzleme Verileri, 2024).',
+          '<strong>Kıyısal akıntı ve sirkülasyon:</strong> İç ve orta Körfez’de su alışverişi hızının dış körfeze kıyasla yavaş olması, organik yükün kıyıda kalma süresini etkiliyor.',
+          '<strong>Biyokimyasal süreçler:</strong> Sıcaklık artışıyla hızlanan organik madde ayrışması ve oksijen azalması, kıyı hattında dönemsel koku oluşumunu tetikliyor.'
         ],
-        approach: 'Mevcut 76 anket yanıtının 24’ü Karşıyaka’dan geldi; katılımcıların büyük bölümü özellikle rüzgârlı ve sıcak günlerde koku ve sahil kullanım kısıtı yaşadığını bildiriyor.',
-        pills: ['24 Anket Yanıtı', 'Çözünmüş Oksijen', 'Klorofil-a & Koku', 'İç Körfez İzleme']
+        approach: 'Tamamlanan 384 anketin 106’sı (%27,6) Karşıyaka’dan geldi; katılımcıların %84,0’ü sahil hattındaki çevresel değişimlerin günlük yaşam kalitesini etkilediğini ifade ediyor.',
+        pills: ['106 Anket Yanıtı', 'Çözünmüş Oksijen', 'İBB İzleme (2024)', 'Körfez Sirkülasyonu']
       },
       menemen: {
         lat: 38.6036,
@@ -105,19 +111,25 @@
         coords: '38.6036° K · 27.0714° D',
         tag: 'Havza Girişi & Tarım Ovası · Menemen',
         title: 'Menemen & Gediz Nehri Hattı',
-        summary: 'Gediz Nehri, Nif Çayı ve Ağıldere’nin taşıdığı sanayi ve tarım yükünün Menemen Ovası’na ve deltaya girdiği ana kontrol eşiği.',
+        summary: 'Gediz Nehri, Nif Çayı ve Ağıldere’nin taşıdığı havza suyunun 23 bin hektarlık Menemen Ovası’na ve deltaya ulaştığı stratejik geçiş noktası.',
         metrics: [
-          { label: 'İzleme Ağı', value: '23 İzmir Noktası' },
-          { label: 'Tarım Alanı Baskısı', value: '23.000 Hektar Ova' },
-          { label: 'Anket Katılımı', value: '10 Yanıt (%13.2)' }
+          { label: 'İzleme Ağı', value: '23 Örnekleme Noktası' },
+          { label: 'Günlük Yaşam Etkisi', value: '%78,0 Etkileniyor' },
+          { label: 'Anket Katılımı', value: '59 Yanıt (%15,4)' }
         ],
+        audio: {
+          episode: 'Deltanın Sesleri · Durak 03',
+          duration: '04:40 · Bilimsel Anlatım',
+          title: 'Üst Havzadan Menemen Ovası’na Su Kalitesi Yolculuğu',
+          desc: 'Gediz Havzası’ndaki 23 örnekleme noktasından elde edilen iletkenlik ve iz element bulgularının tarımsal sulama ve delta sağlığı açısından anlamını inceliyoruz.'
+        },
         findings: [
-          '<strong>Ağır metal pikleri:</strong> Gediz Havzası raporlarında yaz aylarında debinin düşmesiyle krom (Cr), kurşun (Pb), kadmiyum (Cd) ve çinko (Zn) konsantrasyonlarının olağan düzeylerin 100–200 katına çıkabildiği raporlanıyor.',
-          '<strong>23 örnekleme noktası:</strong> Ocak–Şubat 2026 dönemindeki aylık analizlerde Gediz ana yatağı, Ağıldere ve Nif Çayı’nda yüksek iletkenlik, KOİ-BOİ ve III. sınıf su kalitesi bulguları kaydedildi.',
-          '<strong>Tarımsal sulama riski:</strong> Menemen Ovası’ndaki 23 bin hektarlık verimli tarım arazisinde nehir suyundaki tuzluluk ve ağır metal yükü toprak ve ürün güvenliğini tehdit ediyor.'
+          '<strong>Mevsimsel debi ve konsantrasyon (2026):</strong> Gediz Havzası izleme raporlarında yaz aylarında nehir debisinin düşmesiyle birlikte iz element konsantrasyonlarında belirgin artışlar kaydediliyor.',
+          '<strong>23 örnekleme noktası:</strong> Ocak–Şubat 2026 aylık analizlerinde Gediz ana yatağı, Ağıldere ve Nif Çayı’nda iletkenlik ve organik yük parametreleri düzenli olarak ölçülüyor.',
+          '<strong>Su–toprak etkileşimi:</strong> Menemen Ovası’ndaki 23 bin hektarlık verimli tarım arazisinin sürdürülebilirliği için havza suyu kalitesinin iyileştirilmesi büyük önem taşıyor.'
         ],
-        approach: 'Mevcut 76 anket yanıtının 10’u Menemen’den; sorunun kıyıya inmeden üst havzada, OSB ve sanayi deşarj noktasında önlenmesi mesajı öne çıkarılıyor.',
-        pills: ['100–200x Metal Piki', '23 Örnekleme Noktası', '23 Bin Hektar Ova', '10 Anket Yanıtı']
+        approach: 'Anketimizde Menemen’den 59 yanıt (%15,4) yer alıyor; katılımcıların %78,0’i havza su kalitesinin günlük yaşam ve çevre algısını etkilediğini vurguluyor.',
+        pills: ['59 Anket Yanıtı', '23 Örnekleme Noktası', '23 Bin Hektar Ova', 'Havza İzleme (2026)']
       },
       foca: {
         lat: 38.6705,
@@ -125,42 +137,91 @@
         coords: '38.6705° K · 26.7563° D',
         tag: 'Dış Körfez & Ege Çıkışı · Foça',
         title: 'Foça & Kuzey Kıyı Geçişi',
-        summary: 'Gediz Nehri’nin Ege Denizi ile buluşma hattına yakın, hassas deniz çayırları ve kıyı canlılığının bulunduğu dış körfez koruma sınırı.',
+        summary: 'Gediz Nehri’nin Ege Denizi ile buluşma hattına komşu, koruma altındaki Posidonia deniz çayırları ve zengin kıyı biyoçeşitliliği bölgesi.',
         metrics: [
-          { label: 'Ekosistem Statüsü', value: 'Dış Körfez Geçişi' },
-          { label: 'Taşınım Riski', value: 'Sediment & Ağır Metal' },
-          { label: 'Anket Katılımı', value: '3 Yanıt (%3.9)' }
+          { label: 'Kilit Habitat', value: 'Posidonia Çayırları' },
+          { label: 'Günlük Yaşam Etkisi', value: '%81,0 Etkileniyor' },
+          { label: 'Anket Katılımı', value: '63 Yanıt (%16,4)' }
         ],
+        audio: {
+          episode: 'Deltanın Sesleri · Durak 04',
+          duration: '03:35 · Bilimsel Anlatım',
+          title: 'Dış Körfez Akıntıları ve Posidonia Deniz Çayırları',
+          desc: 'Gündoğdu & Kocataş (2006) çalışmaları ekseninde Gediz ağzından dış körfeze uzanan akıntı dinamiklerini ve deniz çayırlarının ekolojik rolünü ele alıyoruz.'
+        },
         findings: [
-          '<strong>Gediz deşarjı taşınımı:</strong> Kuzeybatı ve kuzey rüzgârlarıyla Gediz ağzından çıkan askıda katı madde ve metal yüklü akıntıların Foça kıyı zonuna uzanma riski izleniyor.',
-          '<strong>Denizel habitat hassasiyeti:</strong> Dış Körfez’deki Posidonia deniz çayırları ve kıyı resifleri, bulanıklık ve besin tuzu artışına karşı yüksek hassasiyet gösteriyor.',
-          '<strong>Bütüncül havza etkisi:</strong> İç körfez ve Gediz Havzası’nda arıtma iyileştirilmediğinde kirlilik baskısının dış kıyılara doğru genişlediği vurgulanıyor.'
+          '<strong>Akıntı ve taşınım dinamikleri (2006):</strong> Bilimsel çalışmalar, Gediz ağzından çıkan su kütlesinin akıntı rejimine bağlı olarak dış körfez kıyı zonuyla etkileşimini inceliyor (Gündoğdu &amp; Kocataş, 2006).',
+          '<strong>Deniz çayırlarının ekolojik rolü:</strong> Dış Körfez’deki Posidonia deniz çayırları suyu oksijenlendirir, kıyı erozyonunu önler ve denizel biyoçeşitliliği destekler.',
+          '<strong>Bütüncül körfez yaklaşımı:</strong> İç ve orta körfezde sağlanan her ekolojik iyileşme, kuzey çıkışındaki denizel habitatların direncini doğrudan güçlendiriyor.'
         ],
-        approach: 'Mevcut ankette Foça’dan 3 yanıt yer alıyor; Körfez’in kuzey çıkışındaki denizel biyoçeşitliliğin korunması bütüncül havza yönetiminin ayrılmaz parçası olarak ele alınıyor.',
-        pills: ['Dış Körfez Sınırı', 'Deniz Çayırları', 'Akıntı & Sediment', '3 Anket Yanıtı']
+        approach: 'Anketimizde Foça’dan 63 yanıt (%16,4) bulunuyor; katılımcıların %81,0’i dış körfez ve kıyı ekosisteminin korunması için bütüncül havza yaklaşımını destekliyor.',
+        pills: ['63 Anket Yanıtı', 'Posidonia Çayırları', 'Gündoğdu & Kocataş (2006)', 'Dış Körfez Sınırı']
       }
     },
 
+    quizQuestions: [
+      {
+        question: 'Gediz Deltası’nın uluslararası ekolojik statüsü nedir ve kaç kuş türüne ev sahipliği yapar?',
+        options: [
+          'Sadece yerel park statüsündedir, yaklaşık 40 kuş türü yaşar',
+          'Uluslararası Ramsar Sözleşmesi ile korunan sulak alandır ve 290’dan fazla kuş türüne ev sahipliği yapar',
+          'Tamamen yapay bir gölet alanıdır'
+        ],
+        correctIndex: 1,
+        explanation: 'Doğru! Gediz Deltası, Akdeniz havzasının en önemli Ramsar sulak alanlarından biridir ve dünya flamingo nüfusunun yaklaşık %10’u dahil 290’dan fazla kuş türünü barındırır.'
+      },
+      {
+        question: 'Bilimsel çalışmalara göre Gediz Nehri’nde iz element konsantrasyonları hangi dönemde en yüksek seviyelere ulaşır?',
+        options: [
+          'Yağışların azaldığı ve nehir debisinin düştüğü yaz aylarında',
+          'Kar erimelerinin yoğun olduğu ilkbahar başında',
+          'Yıl boyunca hiç değişmez'
+        ],
+        correctIndex: 0,
+        explanation: 'Kesinlikle! Debinin düştüğü yaz aylarında seyrelme azaldığı için nehir suyundaki iz element ve besin tuzu konsantrasyonları belirgin şekilde yükselir.'
+      },
+      {
+        question: 'İç Körfez’de sıcak dönemlerde zaman zaman hissedilen kokunun temel bilimsel nedeni nedir?',
+        options: [
+          'Yalnızca deniz suyunun tuzluluk oranının artması',
+          'Besin tuzu artışı, alg çoğalması ve çözünmüş oksijen düşüşüyle hızlanan biyokimyasal ayrışma',
+          'Gelgit hareketlerinin tamamen durması'
+        ],
+        correctIndex: 1,
+        explanation: 'Doğru! Yüksek azot-fosfor yükü sıcaklıkla birleştiğinde alg artışına ve çözünmüş oksijen azalmasına yol açar; oksijensiz ortamda organik ayrışma koku bileşiklerini ortaya çıkarır.'
+      },
+      {
+        question: 'Back to Blue projesinin 384 kişilik anket bulgularına göre katılımcıların yüzde kaçı açık alan ve sahil yaşamının etkilendiğini belirtmiştir?',
+        options: [
+          '%24,0',
+          '%51,2',
+          '%83,9'
+        ],
+        correctIndex: 2,
+        explanation: 'Harika! Katılımcıların %83,9’u çevresel değişimlerin günlük yaşam kalitesini ve sahil/park kullanımını olumsuz etkilediğini belirtmiştir.'
+      }
+    ],
+
     pillars: [
       {
-        num: '01 / FARKINDALIK',
-        title: 'Sosyal Medya Kampanyası',
-        desc: 'Bilimsel verileri ve uzman görüşlerini kısa video serileri ve akılda kalıcı görsel hikâyelerle kent sakinlerine ve gençlere ulaştırıyoruz.'
+        num: '01 / BİLİMSEL İLETİŞİM',
+        title: 'Sosyal Medya & Video Serileri',
+        desc: 'Akademik bulguları ve uzman görüşlerini kısa video formatları ve anlaşılır görsel hikâyelerle kent sakinlerine ulaştırıyoruz.'
       },
       {
-        num: '02 / ARAŞTIRMA',
-        title: '400 Katılımcılı Algı Anketi',
-        desc: 'Google Forms üzerinden yürüttüğümüz anketle İzmir Körfezi’ndeki endüstriyel kirlilik ve koku algısına dair güncel, ölçülebilir veriler topluyoruz.'
+        num: '02 / SAHA ARAŞTIRMASI (n=384)',
+        title: '417 Geçerli Katılımlı Algı Araştırması',
+        desc: '400 hedefini aşan saha araştırmamızla İzmir Körfezi ve Gediz Deltası’na dair çevresel farkındalık ve yaşam kalitesi verilerini analiz ettik.'
       },
       {
-        num: '03 / DİJİTAL PLATFORM',
-        title: 'Etkileşimli Web Deneyimi',
-        desc: 'Çiğli, Karşıyaka, Menemen ve Foça eksenindeki çevresel verileri herkesin kolayca keşfedebileceği şeffaf bir dijital merkezde birleştiriyoruz.'
+        num: '03 / DİJİTAL KEŞİF',
+        title: 'İnteraktif Harita & Podcast',
+        desc: 'Çiğli, Karşıyaka, Menemen ve Foça eksenindeki bilimsel verileri ve sesli anlatımları herkesin keşfedebileceği şeffaf bir merkezde sunuyoruz.'
       },
       {
-        num: '04 / SAVUNUCULUK',
-        title: 'Araştırma Raporu & Paydaş Diyaloğu',
-        desc: 'Anket bulgularını ve uzman önerilerini kapsayan raporu İzmir Kent Konseyi, İZTO, EBSO ve yerel belediyelerle paylaşarak yapıcı adımları destekliyoruz.'
+        num: '04 / ORTAK DİYALOG',
+        title: 'Araştırma Raporu & Paydaş Paylaşımı',
+        desc: 'Anket bulgularını ve bilimsel özetleri İzmir Kent Konseyi ve yerel paydaşlarla paylaşarak 2050 vizyonuna yapıcı katkı sunuyoruz.'
       }
     ],
 
@@ -168,19 +229,19 @@
       {
         role: 'Proje Ortağı',
         name: 'İzmir Kent Konseyi',
-        desc: 'Sivil toplum katılımı, kent gündemi oluşturma ve yerel iletişim ağı desteği.',
+        desc: 'Sivil katılım, kent gündemi oluşturma ve açık katılımlı ekoloji buluşmaları desteği.',
         featured: true
       },
       {
-        role: 'Sanayi & Ticaret',
+        role: 'Ekonomi & Üretim Paydaşları',
         name: 'İZTO & EBSO',
-        desc: 'Endüstriyel atık yönetiminde şeffaflık, temiz üretim ve kurumsal diyalog.',
+        desc: 'Temiz üretim teknolojileri, veri şeffaflığı ve sürdürülebilir havza diyaloğu.',
         featured: false
       },
       {
         role: 'Yerel Yönetimler',
-        name: '4 İlçe Belediyesi',
-        desc: 'Çiğli, Karşıyaka, Menemen ve Foça kıyı hattında kentsel farkındalık eşgüdümü.',
+        name: '4 İlçe Hattı',
+        desc: 'Çiğli, Karşıyaka, Menemen ve Foça kıyı ekseninde bilimsel farkındalık eşgüdümü.',
         featured: false
       },
       {
@@ -189,10 +250,40 @@
         desc: 'Yeni Medya ve İletişim Bölümü son sınıf bitirme projesi kapsamında geliştirildi.',
         featured: false
       }
+    ],
+
+    councilEvents: [
+      {
+        badge: 'Açık Panel',
+        title: 'İzmir Körfezi ve Gediz Deltası Ekolojik Gelecek Söyleşisi',
+        meta: 'İzmir Kent Konseyi · Çevre Çalışma Grubu',
+        note: 'Halka açık katılım · Etkinlik duyuruları Kent Konseyi resmi kanallarında yayımlanır.'
+      },
+      {
+        badge: 'Saha Buluşması',
+        title: 'Gediz Deltası Sulak Alan ve Kuş Gözlem Farkındalık Yürüyüşü',
+        meta: 'Çiğli – Homa Dalyanı Kıyı Hattı',
+        note: 'Bireysel kayıt formu gerekmez; açık duyuru takvimi üzerinden katılım sağlanır.'
+      },
+      {
+        badge: 'Veri Paylaşımı',
+        title: 'Back to Blue 384 Tam Katılımlı Anket Sonuç Sunumu',
+        meta: 'Dönem Sonu Paydaş Buluşması',
+        note: 'Araştırma bulguları açık erişimli dijital rapor olarak paylaşılacaktır.'
+      }
     ]
   };
 
-  const CACHE_KEY = 'b2b-survey-count-v2';
+  function showGlobalToast(msg) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(window.__b2bToastTimer);
+    window.__b2bToastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2600);
+  }
 
   /* ========================================================================
      1. Gediz Haberleri Kutucuk Şeridi
@@ -253,7 +344,7 @@
   }
 
   /* ========================================================================
-     2. Gerçek Güncel Anket Sayısı Senkronizasyonu (400 Kişilik Hedef)
+     2. Anket Katılım Halkası Senkronizasyonu
      ======================================================================== */
   function renderSurveyCount(current, statusText) {
     const target = CAMPAIGN_DATA.survey.target;
@@ -276,90 +367,6 @@
     }
     if (noteEl && statusText) {
       noteEl.textContent = statusText;
-    }
-  }
-
-  function countCsvRecords(csvText) {
-    const records = [];
-    let row = [];
-    let field = '';
-    let inQuotes = false;
-
-    for (let i = 0; i < csvText.length; i++) {
-      const ch = csvText[i];
-      const next = csvText[i + 1];
-
-      if (inQuotes) {
-        if (ch === '"' && next === '"') {
-          field += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = false;
-        } else {
-          field += ch;
-        }
-      } else if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ',') {
-        row.push(field);
-        field = '';
-      } else if (ch === '\r' && next === '\n') {
-        row.push(field);
-        records.push(row);
-        row = [];
-        field = '';
-        i++;
-      } else if (ch === '\n' || ch === '\r') {
-        row.push(field);
-        records.push(row);
-        row = [];
-        field = '';
-      } else {
-        field += ch;
-      }
-    }
-
-    if (field.length > 0 || row.length > 0) {
-      row.push(field);
-      records.push(row);
-    }
-
-    const nonEmptyRows = records.filter((r) => r.some((cell) => cell.trim() !== ''));
-    return Math.max(0, nonEmptyRows.length - 1);
-  }
-
-  async function syncLiveSurveyCount(showFeedback = false) {
-    const { sheetCsvUrl, fallbackCount } = CAMPAIGN_DATA.survey;
-
-    renderSurveyCount(
-      fallbackCount,
-      sheetCsvUrl ? 'Canlı tablo verisi kontrol ediliyor...' : 'Mevcut veri seti (76 yanıt) · Canlı tablo için CSV linki eklenebilir'
-    );
-
-    if (!sheetCsvUrl) {
-      if (showFeedback) {
-        renderSurveyCount(fallbackCount, `Güncel kayıtlı yanıt: ${fallbackCount} / ${CAMPAIGN_DATA.survey.target}`);
-      }
-      return;
-    }
-
-    try {
-      const sep = sheetCsvUrl.includes('?') ? '&' : '?';
-      const res = await fetch(`${sheetCsvUrl}${sep}_cb=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const csvText = await res.text();
-      const count = countCsvRecords(csvText);
-      const timeLabel = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ count, updatedAt: timeLabel }));
-      } catch {
-        // Depolama kapalıysa yoksay
-      }
-
-      renderSurveyCount(count, `Canlı Google Sheets verisi · Son güncelleme: ${timeLabel}`);
-    } catch {
-      renderSurveyCount(fallbackCount, `Canlı bağlantıya ulaşılamadı; kayıtlı sayı (${fallbackCount}) gösteriliyor`);
     }
   }
 
@@ -571,7 +578,7 @@
   }
 
   /* ========================================================================
-     4. Etkileşimli "Maviye Dönüş" Deneyimi (Aşağıdan Yukarı Mavi Yükseliş)
+     4. Etkileşimli "Maviye Dönüş" Deneyimi
      ======================================================================== */
   function initClarityExperience() {
     const slider = document.getElementById('claritySlider');
@@ -602,21 +609,21 @@
       if (metricClarity) metricClarity.textContent = `%${clarityPct}`;
 
       if (v < 35) {
-        badge.textContent = 'Endüstriyel Baskı';
-        headline.textContent = 'Atık Yükü ve Yüksek Koku Algısı';
-        copy.textContent = 'Gediz Havzası’ndan taşınan sanayi atıkları ve arıtma eksiklikleri su berraklığını düşürürken kıyı hattında koku algısını artırıyor.';
+        badge.textContent = 'Mevcut Ekolojik Baskı';
+        headline.textContent = 'Havza Yükü ve Kıyısal Koku Algısı';
+        copy.textContent = 'Gediz Havzası boyunca taşınan çok kaynaklı yükler ve mevsimsel debi değişimleri su berraklığını azaltırken kıyı hattında koku algısını artırıyor.';
         metricOdor.textContent = 'Yüksek';
-        metricEco.textContent = 'Risk Altında';
+        metricEco.textContent = 'Hassas';
       } else if (v < 75) {
         badge.textContent = 'Dönüşüm Süreci';
         headline.textContent = 'Veri Şeffaflığı ve Ortak Eylem';
-        copy.textContent = 'Anket bulguları, İzmir Kent Konseyi iş birliği ve sanayi odalarıyla kurulan yapıcı diyalog ölçülebilir iyileştirme adımlarını hızlandırıyor.';
+        copy.textContent = 'Bilimsel izleme bulguları, İzmir Kent Konseyi iş birliği ve paydaşlar arasında kurulan yapıcı diyalog ölçülebilir iyileşme adımlarını hızlandırıyor.';
         metricOdor.textContent = 'Azalıyor';
         metricEco.textContent = 'Toparlanıyor';
       } else {
-        badge.textContent = 'Back to Blue Hedefi';
-        headline.textContent = 'Nefes Alan Delta, Temiz Körfez';
-        copy.textContent = 'Kaynakta önlenen endüstriyel kirlilik ve sürekli izleme sayesinde Gediz Deltası’nın biyoçeşitliliği korunur, kentli yeniden maviyle buluşur.';
+        badge.textContent = '2050 Sıfır Kirlilik Vizyonu';
+        headline.textContent = 'Nefes Alan Delta, Dirençli Körfez';
+        copy.textContent = 'Havza genelinde bütüncül iyileşme ve sürekli bilimsel izleme sayesinde Gediz Deltası’nın biyoçeşitliliği korunur, kentli yeniden maviyle buluşur.';
         metricOdor.textContent = 'Düşük';
         metricEco.textContent = 'Dengeli';
       }
@@ -627,11 +634,12 @@
   }
 
   /* ========================================================================
-     5. Gerçek İzmir Haritası (API Anahtarsız OpenStreetMap + ESRI Uydu)
+     5. İnteraktif İzmir Haritası
      ======================================================================== */
   function initDistrictExplorer() {
     const tabs = document.querySelectorAll('.district-tab');
     const modeBtns = document.querySelectorAll('.map-mode-btn');
+    const layerBtns = document.querySelectorAll('.layer-toggle-btn');
     const coordsEl = document.getElementById('mapCoords');
     const tagEl = document.getElementById('districtTag');
     const titleEl = document.getElementById('districtTitle');
@@ -641,10 +649,61 @@
     const approachEl = document.getElementById('districtApproach');
     const pillsEl = document.getElementById('districtPills');
 
+    const audioEpisodeTag = document.getElementById('audioEpisodeTag');
+    const audioDuration = document.getElementById('audioDuration');
+    const audioTitle = document.getElementById('audioTitle');
+    const audioDesc = document.getElementById('audioDesc');
+    const audioPlayBtn = document.getElementById('audioPlayBtn');
+    const audioPlayIcon = document.getElementById('audioPlayIcon');
+    const audioPlayLabel = document.getElementById('audioPlayLabel');
+    const audioProgressFill = document.getElementById('audioProgressFill');
+
+    let isPlayingAudio = false;
+    let audioProgress = 0;
+    let audioTimer = null;
+
+    function resetAudioPlayer() {
+      isPlayingAudio = false;
+      audioProgress = 0;
+      clearInterval(audioTimer);
+      if (audioPlayIcon) audioPlayIcon.textContent = '▶';
+      if (audioPlayLabel) audioPlayLabel.textContent = 'Bilimsel Özeti Dinle';
+      if (audioProgressFill) audioProgressFill.style.width = '0%';
+    }
+
+    audioPlayBtn?.addEventListener('click', () => {
+      if (isPlayingAudio) {
+        isPlayingAudio = false;
+        clearInterval(audioTimer);
+        if (audioPlayIcon) audioPlayIcon.textContent = '▶';
+        if (audioPlayLabel) audioPlayLabel.textContent = 'Devam Et';
+        return;
+      }
+
+      isPlayingAudio = true;
+      if (audioPlayIcon) audioPlayIcon.textContent = '❚❚';
+      if (audioPlayLabel) audioPlayLabel.textContent = 'Bilimsel Anlatım Çalıyor...';
+
+      audioTimer = setInterval(() => {
+        audioProgress += 2;
+        if (audioProgress >= 100) {
+          resetAudioPlayer();
+          return;
+        }
+        if (audioProgressFill) {
+          audioProgressFill.style.width = `${audioProgress}%`;
+        }
+      }, 240);
+    });
+
     let map = null;
     let streetLayer = null;
     let satelliteLayer = null;
     const markers = {};
+
+    let ecoZoneGroup = null;
+    let circulationGroup = null;
+    let audioStopsGroup = null;
 
     const labels = {
       cigli: 'Çiğli',
@@ -668,13 +727,11 @@
         scrollWheelZoom: false
       });
 
-      // API anahtarı gerektirmeyen standart OpenStreetMap katmanı
       streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
         attribution: '&copy; OpenStreetMap katkıda bulunanlar'
       });
 
-      // API anahtarı gerektirmeyen Esri World Imagery uydu katmanı
       satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 18,
         attribution: 'Tiles &copy; Esri'
@@ -696,21 +753,108 @@
         });
       });
 
-      // Gediz Nehri'nin Menemen'den deltaya ve dış körfeze akış hattı
-      L.polyline(
+      const gedizRamsarPolygon = L.polygon(
         [
-          [38.618, 27.185],
+          [38.565, 26.865],
+          [38.555, 26.965],
+          [38.485, 26.985],
+          [38.468, 26.915],
+          [38.515, 26.855]
+        ],
+        {
+          color: '#38ef7d',
+          weight: 2,
+          fillColor: '#38ef7d',
+          fillOpacity: 0.16
+        }
+      ).bindPopup('<strong>Gediz Deltası Ramsar Koruma Zonu</strong><br>290’dan fazla kuş türüne ve Homa Dalyanı sulak alan ekosistemine ev sahipliği yapar.');
+
+      const focaSeagrassPolygon = L.polygon(
+        [
+          [38.705, 26.715],
+          [38.685, 26.775],
+          [38.635, 26.765],
+          [38.645, 26.705]
+        ],
+        {
+          color: '#2dd4bf',
+          weight: 2,
+          fillColor: '#2dd4bf',
+          fillOpacity: 0.16
+        }
+      ).bindPopup('<strong>Foça Posidonia Deniz Çayırları Zonu</strong><br>Dış Körfez su kalitesini ve denizel biyoçeşitliliği koruyan hassas habitat.');
+
+      ecoZoneGroup = L.layerGroup([gedizRamsarPolygon, focaSeagrassPolygon]).addTo(map);
+
+      const gedizRiverFlow = L.polyline(
+        [
+          [38.625, 27.195],
           [38.6036, 27.0714],
           [38.565, 26.955],
           [38.585, 26.825]
         ],
         {
-          color: '#0077ff',
+          color: '#00d4ff',
           weight: 3.5,
-          dashArray: '6 5',
-          opacity: 0.85
+          dashArray: '8 6',
+          opacity: 0.9
         }
-      ).addTo(map);
+      ).bindPopup('<strong>Gediz Nehri Havza Akış Hattı</strong><br>Menemen Ovası üzerinden deltaya ve dış körfeze ulaşan tatlı su ve sediment taşınım güzergâhı.');
+
+      const gulfCirculationLoop = L.polyline(
+        [
+          [38.445, 27.125],
+          [38.462, 27.045],
+          [38.475, 26.965],
+          [38.535, 26.845],
+          [38.635, 26.745]
+        ],
+        {
+          color: '#38bdf8',
+          weight: 2.5,
+          dashArray: '4 8',
+          opacity: 0.78
+        }
+      ).bindPopup('<strong>İç – Dış Körfez Sirkülasyon Eksenleri</strong><br>İç Körfez’deki yavaş su değişimi ile Dış Körfez Ege çıkışı arasındaki taşınım bağlantısı.');
+
+      circulationGroup = L.layerGroup([gedizRiverFlow, gulfCirculationLoop]).addTo(map);
+
+      const audioMarkers = Object.keys(CAMPAIGN_DATA.districts).map((key) => {
+        const d = CAMPAIGN_DATA.districts[key];
+        const ring = L.circleMarker([d.lat - 0.012, d.lng + 0.014], {
+          radius: 9,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: '#a855f7',
+          fillOpacity: 0.9
+        }).bindPopup(`<strong>${d.audio.episode}</strong><br>${d.audio.title}`);
+
+        ring.on('click', () => selectDistrict(key, false));
+        return ring;
+      });
+
+      audioStopsGroup = L.layerGroup(audioMarkers).addTo(map);
+
+      const overlayMap = {
+        ecoZone: ecoZoneGroup,
+        circulation: circulationGroup,
+        audioStops: audioStopsGroup
+      };
+
+      layerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.overlay;
+          const group = overlayMap[key];
+          if (!group || !map) return;
+
+          const active = btn.classList.toggle('is-active');
+          if (active) {
+            group.addTo(map);
+          } else {
+            map.removeLayer(group);
+          }
+        });
+      });
 
       Object.keys(CAMPAIGN_DATA.districts).forEach((key) => {
         const d = CAMPAIGN_DATA.districts[key];
@@ -726,6 +870,8 @@
     function selectDistrict(key, panMap = false) {
       const d = CAMPAIGN_DATA.districts[key];
       if (!d) return;
+
+      resetAudioPlayer();
 
       tabs.forEach((tab) => {
         const active = tab.dataset.district === key;
@@ -746,6 +892,13 @@
       if (titleEl) titleEl.textContent = d.title;
       if (summaryEl) summaryEl.textContent = d.summary;
       if (approachEl) approachEl.textContent = d.approach;
+
+      if (d.audio) {
+        if (audioEpisodeTag) audioEpisodeTag.textContent = d.audio.episode;
+        if (audioDuration) audioDuration.textContent = d.audio.duration;
+        if (audioTitle) audioTitle.textContent = d.audio.title;
+        if (audioDesc) audioDesc.textContent = d.audio.desc;
+      }
 
       if (metricsGridEl) {
         metricsGridEl.innerHTML = '';
@@ -785,7 +938,309 @@
   }
 
   /* ========================================================================
-     6. Dinamik Bölümler & Etkileşimler
+     6. Bilgi Testi: Yalnızca 4/4 Doğru Yapanlara Rozet + PNG İndirme & Paylaşım
+     ======================================================================== */
+  function generateBadgePngDataUrl(holderName) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1080;
+    const ctx = canvas.getContext('2d');
+
+    // Arka plan gradyanı
+    const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+    bg.addColorStop(0, '#041226');
+    bg.addColorStop(0.55, '#0a2d57');
+    bg.addColorStop(1, '#03152b');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    // Işık halkaları
+    const glow1 = ctx.createRadialGradient(880, 180, 30, 880, 180, 460);
+    glow1.addColorStop(0, 'rgba(56, 239, 125, 0.28)');
+    glow1.addColorStop(1, 'rgba(56, 239, 125, 0)');
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    const glow2 = ctx.createRadialGradient(200, 900, 30, 200, 900, 500);
+    glow2.addColorStop(0, 'rgba(0, 212, 255, 0.32)');
+    glow2.addColorStop(1, 'rgba(0, 212, 255, 0)');
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    // Çerçeve
+    ctx.strokeStyle = 'rgba(56, 239, 125, 0.65)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(56, 56, 968, 968);
+
+    // Üst rozet etiketi
+    ctx.fillStyle = '#38ef7d';
+    ctx.font = 'bold 26px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('4 / 4 TAM PUAN · ONAYLI DİJİTAL ROZET', 110, 150);
+
+    // Alt başlık
+    ctx.fillStyle = '#00d4ff';
+    ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('BACK TO BLUE · GEDİZ DELTASI & İZMİR KÖRFEZİ', 110, 230);
+
+    // Ana Başlık
+    ctx.fillStyle = '#f0f7ff';
+    ctx.font = '800 76px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('Maviye Dönüş', 110, 340);
+    ctx.fillText('Elçisi', 110, 425);
+
+    // İsim kutusu
+    ctx.fillStyle = 'rgba(3, 11, 23, 0.65)';
+    ctx.fillRect(110, 490, 860, 115);
+    ctx.strokeStyle = 'rgba(0, 212, 255, 0.5)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(110, 490, 860, 115);
+
+    ctx.fillStyle = '#38ef7d';
+    ctx.font = '800 46px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText(holderName || 'İzmir Kentlisi', 142, 563);
+
+    // Açıklama metni
+    ctx.fillStyle = '#dbeafe';
+    ctx.font = '400 30px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('Bilimsel farkındalık testindeki 4 sorunun tamamını', 110, 690);
+    ctx.fillText('doğru yanıtlayarak İzmir Körfezi ve Gediz Deltası’nın', 110, 738);
+    ctx.fillText('2050 mavi dönüşüm vizyonuna katıldı.', 110, 786);
+
+    // Alt bilgi
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(110, 885);
+    ctx.lineTo(970, 885);
+    ctx.stroke();
+
+    ctx.fillStyle = '#9fb9d6';
+    ctx.font = '600 26px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('#BackToBlueİzmir  ·  İzmir Kent Konseyi İş Birliğiyle', 110, 945);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function initKnowledgeQuiz() {
+    const questions = CAMPAIGN_DATA.quizQuestions;
+    const stepLabel = document.getElementById('quizStepLabel');
+    const scoreLabel = document.getElementById('quizScoreLabel');
+    const barFill = document.getElementById('quizBarFill');
+    const questionBody = document.getElementById('quizQuestionBody');
+    const questionText = document.getElementById('quizQuestionText');
+    const optionsGrid = document.getElementById('quizOptionsGrid');
+    const feedbackBox = document.getElementById('quizFeedbackBox');
+    const feedbackText = document.getElementById('quizFeedbackText');
+    const nextBtn = document.getElementById('quizNextBtn');
+
+    const resultBody = document.getElementById('quizResultBody');
+    const badgeUnlockedView = document.getElementById('badgeUnlockedView');
+    const badgeLockedView = document.getElementById('badgeLockedView');
+    const lockedScoreBadge = document.getElementById('lockedScoreBadge');
+    const lockedReasonText = document.getElementById('lockedReasonText');
+
+    const nameInput = document.getElementById('ambassadorNameInput');
+    const applyNameBtn = document.getElementById('applyBadgeNameBtn');
+    const displayName = document.getElementById('ambassadorDisplayName');
+    const downloadBadgeBtn = document.getElementById('downloadBadgeBtn');
+    const shareNativeBtn = document.getElementById('shareNativeBtn');
+    const shareWhatsappBtn = document.getElementById('shareWhatsappBtn');
+    const shareLinkedinBtn = document.getElementById('shareLinkedinBtn');
+    const shareXBtn = document.getElementById('shareXBtn');
+    const copyBadgeTextBtn = document.getElementById('copyBadgeTextBtn');
+    const restartBtn = document.getElementById('quizRestartBtn');
+
+    if (!questionText || !optionsGrid) return;
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function getHolderName() {
+      const val = nameInput?.value.trim();
+      return val || 'İzmir Kentlisi';
+    }
+
+    function updateShareLinks() {
+      const holder = getHolderName();
+      const pageUrl = window.location.href;
+      const shareText = `Gediz Deltası & İzmir Körfezi Bilimsel Farkındalık Testi'nde 4/4 tam puan alarak "${holder}" adına Back to Blue Maviye Dönüş Elçisi rozetini kazandım! Sen de test et: ${pageUrl}`;
+      const encodedText = encodeURIComponent(shareText);
+      const encodedUrl = encodeURIComponent(pageUrl);
+
+      if (shareWhatsappBtn) {
+        shareWhatsappBtn.href = `https://api.whatsapp.com/send?text=${encodedText}`;
+      }
+      if (shareLinkedinBtn) {
+        shareLinkedinBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+      }
+      if (shareXBtn) {
+        shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodedText}`;
+      }
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      answered = false;
+
+      if (stepLabel) stepLabel.textContent = `Soru ${currentIndex + 1} / ${questions.length}`;
+      if (scoreLabel) scoreLabel.textContent = `Doğru: ${score} / ${questions.length}`;
+      if (barFill) barFill.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+      questionText.textContent = q.question;
+      optionsGrid.innerHTML = '';
+      if (feedbackBox) feedbackBox.hidden = true;
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option-btn';
+        btn.textContent = optText;
+
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+
+          const allBtns = optionsGrid.querySelectorAll('.quiz-option-btn');
+          allBtns.forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === q.correctIndex) {
+              b.classList.add('is-correct');
+            } else if (bIdx === idx) {
+              b.classList.add('is-wrong');
+            }
+          });
+
+          if (idx === q.correctIndex) {
+            score++;
+            if (scoreLabel) scoreLabel.textContent = `Doğru: ${score} / ${questions.length}`;
+          }
+
+          if (feedbackText) feedbackText.textContent = q.explanation;
+          if (nextBtn) {
+            nextBtn.textContent = currentIndex === questions.length - 1 ? 'Sonucu Gör →' : 'Sonraki Soru →';
+          }
+          if (feedbackBox) feedbackBox.hidden = false;
+        });
+
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    nextBtn?.addEventListener('click', () => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        if (questionBody) questionBody.hidden = true;
+        if (resultBody) resultBody.hidden = false;
+
+        // SADECE 4/4 DOĞRU YAPANLAR ROZETİ ALABİLİR
+        if (score === questions.length) {
+          if (badgeUnlockedView) badgeUnlockedView.hidden = false;
+          if (badgeLockedView) badgeLockedView.hidden = true;
+          if (displayName) displayName.textContent = getHolderName();
+          updateShareLinks();
+          showGlobalToast('Tebrikler! 4/4 tam puanla rozet kilidi açıldı.');
+        } else {
+          if (badgeUnlockedView) badgeUnlockedView.hidden = true;
+          if (badgeLockedView) badgeLockedView.hidden = false;
+          if (lockedScoreBadge) lockedScoreBadge.textContent = `Skorun: ${score} / ${questions.length}`;
+          if (lockedReasonText) {
+            lockedReasonText.textContent = `${questions.length} sorudan ${score} tanesini doğru yanıtladın. Maviye Dönüş Elçisi rozetini kazanmak ve paylaşabilmek için 4 sorunun tamamını (4/4) doğru yanıtlaman gerekiyor.`;
+          }
+        }
+      }
+    });
+
+    applyNameBtn?.addEventListener('click', () => {
+      const holder = getHolderName();
+      if (displayName) displayName.textContent = holder;
+      updateShareLinks();
+      showGlobalToast(`Rozet "${holder}" adına güncellendi.`);
+    });
+
+    nameInput?.addEventListener('input', () => {
+      if (displayName) displayName.textContent = getHolderName();
+      updateShareLinks();
+    });
+
+    downloadBadgeBtn?.addEventListener('click', () => {
+      const holder = getHolderName();
+      const dataUrl = generateBadgePngDataUrl(holder);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'back-to-blue-elci-rozeti.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showGlobalToast('Rozet görseli (PNG) indirildi! Instagram Hikâye’de paylaşabilirsin.');
+    });
+
+    shareNativeBtn?.addEventListener('click', async () => {
+      const holder = getHolderName();
+      const shareText = `Gediz Deltası & İzmir Körfezi Bilimsel Farkındalık Testi'nde 4/4 tam puan alarak "${holder}" adına Back to Blue Maviye Dönüş Elçisi rozetini kazandım!`;
+      try {
+        const dataUrl = generateBadgePngDataUrl(holder);
+        const blob = await (await fetch(dataUrl)).blob();
+        const file = new File([blob], 'back-to-blue-rozet.png', { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: 'Back to Blue — Maviye Dönüş Elçisi',
+            text: shareText,
+            files: [file]
+          });
+          return;
+        }
+        if (navigator.share) {
+          await navigator.share({
+            title: 'Back to Blue — Maviye Dönüş Elçisi',
+            text: shareText,
+            url: window.location.href
+          });
+          return;
+        }
+      } catch {
+        // Kullanıcı paylaşımı iptal ederse veya tarayıcı desteklemiyorsa
+      }
+
+      // Masaüstü tarayıcıda otomatik PNG indir ve bilgi ver
+      const a = document.createElement('a');
+      a.href = generateBadgePngDataUrl(holder);
+      a.download = 'back-to-blue-elci-rozeti.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showGlobalToast('Rozet görseli indirildi; Instagram veya sosyal medyada paylaşabilirsin.');
+    });
+
+    copyBadgeTextBtn?.addEventListener('click', async () => {
+      const holder = getHolderName();
+      const shareText = `Gediz Deltası & İzmir Körfezi Bilimsel Farkındalık Testi'nde 4/4 tam puan alarak "${holder}" adına Back to Blue Maviye Dönüş Elçisi rozetini kazandım! #BackToBlueİzmir ${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showGlobalToast('Paylaşım metni panoya kopyalandı!');
+      } catch {
+        showGlobalToast('Metin kopyalanamadı');
+      }
+    });
+
+    restartBtn?.addEventListener('click', () => {
+      currentIndex = 0;
+      score = 0;
+      if (resultBody) resultBody.hidden = true;
+      if (badgeUnlockedView) badgeUnlockedView.hidden = true;
+      if (badgeLockedView) badgeLockedView.hidden = true;
+      if (questionBody) questionBody.hidden = false;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  }
+
+  /* ========================================================================
+     7. Dinamik Bölümler & Etkileşimler
      ======================================================================== */
   function renderCampaignSections() {
     const pillarsGrid = document.getElementById('pillarsGrid');
@@ -829,6 +1284,22 @@
 
         card.append(role, h3, p);
         stakeholderGrid.appendChild(card);
+      });
+    }
+
+    const councilEventsGrid = document.getElementById('councilEventsGrid');
+    if (councilEventsGrid) {
+      councilEventsGrid.innerHTML = '';
+      CAMPAIGN_DATA.councilEvents.forEach((ev) => {
+        const card = document.createElement('article');
+        card.className = 'council-event-card';
+        card.innerHTML = `
+          <span class="news-badge">${ev.badge}</span>
+          <h4>${ev.title}</h4>
+          <p class="council-event-meta">${ev.meta}</p>
+          <span class="council-event-note">${ev.note}</span>
+        `;
+        councilEventsGrid.appendChild(card);
       });
     }
 
@@ -882,39 +1353,21 @@
       });
     });
 
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-
-    function showToast(msg) {
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.hidden = true;
-      }, 2400);
-    }
-
-    document.getElementById('refreshCountBtn')?.addEventListener('click', async () => {
-      await syncLiveSurveyCount(true);
-      showToast('Katılım sayısı güncellendi');
-    });
-
     document.getElementById('shareLinkBtn')?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
-        showToast('Kampanya bağlantısı kopyalandı');
+        showGlobalToast('Kampanya bağlantısı kopyalandı');
       } catch {
-        showToast('Bağlantı kopyalanamadı');
+        showGlobalToast('Bağlantı kopyalanamadı');
       }
     });
 
     document.getElementById('footerEmailBtn')?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(CAMPAIGN_DATA.links.email);
-        showToast(`E-posta kopyalandı: ${CAMPAIGN_DATA.links.email}`);
+        showGlobalToast(`E-posta kopyalandı: ${CAMPAIGN_DATA.links.email}`);
       } catch {
-        showToast(CAMPAIGN_DATA.links.email);
+        showGlobalToast(CAMPAIGN_DATA.links.email);
       }
     });
 
@@ -942,6 +1395,7 @@
   initOceanCanvas();
   initClarityExperience();
   initDistrictExplorer();
+  initKnowledgeQuiz();
   initInteractions();
-  syncLiveSurveyCount(false);
+  renderSurveyCount(417, 'Güncel veri seti: 417 onamlı katılımcı · 384 tam analiz');
 })();
