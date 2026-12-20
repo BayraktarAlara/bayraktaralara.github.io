@@ -93,15 +93,16 @@ function showToast(message) {
 }
 
 /* ---------------------------------------------------------
-   2. HERO OKYANUS & TIKLAYINCA SU DAMLACIĞI ANİMASYONU
+   2. HERO OKYANUS, İMLEÇ SU DAMLALARI & DALGA ANİMASYONU
    --------------------------------------------------------- */
 function initOceanCanvas() {
   const canvas = document.getElementById("oceanCanvas");
-  const hero = document.getElementById("top") || canvas?.parentElement;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   let w, h, t = 0;
   let ripples = [];
+  let droplets = [];
+  let lastSpawn = 0;
 
   function resize() {
     w = canvas.width = canvas.offsetWidth || window.innerWidth;
@@ -111,15 +112,60 @@ function initOceanCanvas() {
   resize();
   window.addEventListener("resize", resize);
 
-  // Tıklayınca su damlacığı / dalga halkası oluştur
-  (hero || window).addEventListener("click", (e) => {
+  function spawnRippleAndDrops(clientX, clientY, isClick = false) {
     const rect = canvas.getBoundingClientRect();
+    // İmleç canvas (hero) alanı dışındaysa çizme
+    if (
+      clientX < rect.left ||
+      clientX > rect.right ||
+      clientY < rect.top ||
+      clientY > rect.bottom
+    ) {
+      return;
+    }
+
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    // Genişleyen belirgin su halkası
     ripples.push({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      r: 4,
-      alpha: 0.78
+      x,
+      y,
+      r: isClick ? 8 : 5,
+      speed: isClick ? 3.2 : 2.0,
+      alpha: isClick ? 0.9 : 0.65,
+      decay: isClick ? 0.014 : 0.016
     });
+
+    // Hareket eden su damlacıkları
+    const count = isClick ? 10 : 3;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const spd = isClick ? 1.4 + Math.random() * 2.5 : 0.6 + Math.random() * 1.4;
+      droplets.push({
+        x,
+        y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd - (isClick ? 0.9 : 0.3),
+        size: isClick ? 2.5 + Math.random() * 3.5 : 2 + Math.random() * 2.5,
+        alpha: 0.85,
+        decay: 0.015 + Math.random() * 0.01
+      });
+    }
+  }
+
+  // Tüm pencere üzerinden dinle (yazıların/butonların üstündeyken de çalışır)
+  window.addEventListener("mousemove", (e) => {
+    const now = performance.now();
+    if (now - lastSpawn > 28) {
+      lastSpawn = now;
+      spawnRippleAndDrops(e.clientX, e.clientY, false);
+    }
+  });
+
+  // Tıklayınca daha büyük sıçrama
+  window.addEventListener("click", (e) => {
+    spawnRippleAndDrops(e.clientX, e.clientY, true);
   });
 
   function draw() {
@@ -148,7 +194,7 @@ function initOceanCanvas() {
       ctx.fill();
     });
 
-    // Su damlacığı halkalarını çiz
+    // Su halkalarını çiz
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       ctx.beginPath();
@@ -156,9 +202,23 @@ function initOceanCanvas() {
       ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha})`;
       ctx.lineWidth = 2;
       ctx.stroke();
-      rp.r += 2.6;
-      rp.alpha -= 0.015;
+      rp.r += rp.speed;
+      rp.alpha -= rp.decay;
       if (rp.alpha <= 0) ripples.splice(i, 1);
+    }
+
+    // Su damlacıklarını çiz
+    for (let i = droplets.length - 1; i >= 0; i--) {
+      const d = droplets[i];
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(125, 211, 252, ${d.alpha})`;
+      ctx.fill();
+      d.x += d.vx;
+      d.y += d.vy;
+      d.vy += 0.03;
+      d.alpha -= d.decay;
+      if (d.alpha <= 0) droplets.splice(i, 1);
     }
 
     requestAnimationFrame(draw);
