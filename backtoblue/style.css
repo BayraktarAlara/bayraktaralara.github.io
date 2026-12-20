@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI STYLE.CSS
+   BACK TO BLUE — TAM KAPSAMLI STYLE.CSS (AÇIK TEMA HARİTA)
    ========================================================= */
 
 :root {
@@ -632,12 +632,7 @@ body {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-glass);
-  background: #07162a;
-}
-
-/* OpenStreetMap koyu tema filtresi */
-.leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);
+  background: #e2e8f0;
 }
 
 .map-interactive-hud {
