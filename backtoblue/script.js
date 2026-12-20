@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS
+   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (KESİN ÇÖZÜMLÜ)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -275,7 +275,7 @@ const DISTRICT_DATA = {
     tag: "Havza & Tarımsal Drenaj Girişi",
     title: "Menemen: Nehrin Körfez’le Buluştuğu Hat",
     summary:
-      "Gediz Nehri’nin tarım ovasından geçerek denize ulaştığı Menemen hattı, havza boyunca biriken besin tuzu ve sediment yüklerinin deltayaa giriş kapısıdır.",
+      "Gediz Nehri’nin tarım ovasından geçerek denize ulaştığı Menemen hattı, havza boyunca biriken besin tuzu ve sediment yüklerinin deltaya giriş kapısıdır.",
     metrics: [
       { label: "Anket Katılımı", value: "59 Kişi" },
       { label: "Havza Etkisi", value: "Doğrudan" },
@@ -540,7 +540,6 @@ function initInteractiveMap() {
     });
   });
 
-  // Sesli özet oynatıcı (Web Speech API / simüle ilerleme)
   let audioTimer = null;
   let audioPlaying = false;
   document.getElementById("audioPlayBtn")?.addEventListener("click", () => {
@@ -727,12 +726,23 @@ function initQuiz() {
     currentQIndex = 0;
     quizScore = 0;
     quizAnswered = false;
+
     qBody.hidden = false;
+    qBody.style.display = "block";
     rBody.hidden = true;
+    rBody.style.display = "none";
+
     const locked = document.getElementById("badgeLockedView");
     const unlocked = document.getElementById("badgeUnlockedView");
-    if (locked) locked.hidden = true;
-    if (unlocked) unlocked.hidden = false;
+    if (locked) {
+      locked.hidden = true;
+      locked.style.display = "none";
+    }
+    if (unlocked) {
+      unlocked.hidden = false;
+      unlocked.style.display = "block";
+    }
+
     renderQuestion();
   }
 
@@ -749,7 +759,10 @@ function initQuiz() {
     if (scoreLabel) scoreLabel.textContent = `Doğru: ${quizScore} / 4`;
     if (barFill) barFill.style.width = `${((currentQIndex + 1) / 4) * 100}%`;
     if (qText) qText.textContent = qData.q;
-    if (feedbackBox) feedbackBox.hidden = true;
+    if (feedbackBox) {
+      feedbackBox.hidden = true;
+      feedbackBox.style.display = "none";
+    }
     quizAnswered = false;
 
     if (optionsGrid) {
@@ -792,12 +805,29 @@ function initQuiz() {
 
     if (feedbackText) feedbackText.textContent = qData.feedback;
     if (nextBtn) nextBtn.textContent = currentQIndex < 3 ? "Sonraki Soru →" : "Rozetimi Gör →";
-    if (feedbackBox) feedbackBox.hidden = false;
+    if (feedbackBox) {
+      feedbackBox.hidden = false;
+      feedbackBox.style.display = "block";
+    }
   }
 
   function showResult() {
     qBody.hidden = true;
+    qBody.style.display = "none";
+
     rBody.hidden = false;
+    rBody.style.display = "block";
+
+    const unlocked = document.getElementById("badgeUnlockedView");
+    const locked = document.getElementById("badgeLockedView");
+    if (unlocked) {
+      unlocked.hidden = false;
+      unlocked.style.display = "block";
+    }
+    if (locked) {
+      locked.hidden = true;
+      locked.style.display = "none";
+    }
 
     const tier = BADGE_TIERS[quizScore] || BADGE_TIERS[0];
     const badgeCard = document.getElementById("ambassadorBadgeCard");
