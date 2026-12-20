@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (GÜNCEL)
+   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (MOR PODCAST DURAKLI)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -426,14 +426,14 @@ function initInteractiveMap() {
 
       marker.on("click", () => selectDistrict(key, true));
 
-      // Bilimsel Podcast Durağı (MOR - lejant ile birebir aynı renk)
+      // Bilimsel Podcast Durağı (MOR - #a78bfa)
       const audioMarker = L.circleMarker([d.coords[0] + 0.011, d.coords[1] + 0.011], {
-        radius: 6,
+        radius: 7,
         fillColor: "#a78bfa",
         color: "#ffffff",
-        weight: 1.5,
+        weight: 2,
         opacity: 1,
-        fillOpacity: 0.95
+        fillOpacity: 1
       })
         .bindTooltip(`🎧 ${d.audio.episode}`, { direction: "top" })
         .addTo(overlayGroups.audioStops);
