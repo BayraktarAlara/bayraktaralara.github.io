@@ -2117,3 +2117,7 @@ body {
     width: 100%;
   }
 }
+/* OpenStreetMap koyu tema filtresi */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);
+}
