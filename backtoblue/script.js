@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (OPENSTREETMAP)
+   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (GÜNCEL)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -355,7 +355,7 @@ function initInteractiveMap() {
       zoomControl: false
     });
 
-    // API anahtarı gerektirmeyen OpenStreetMap katmanı
+    // API anahtarı gerektirmeyen açık tema OpenStreetMap katmanı
     streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors"
     }).addTo(map);
@@ -366,41 +366,78 @@ function initInteractiveMap() {
     );
 
     overlayGroups.ecoZone = L.layerGroup([
-      L.circle([38.51, 26.91], { radius: 4200, color: "#38ef7d", fillColor: "#38ef7d", fillOpacity: 0.14, weight: 1.5 }),
-      L.circle([38.67, 26.74], { radius: 2800, color: "#22d3ee", fillColor: "#22d3ee", fillOpacity: 0.14, weight: 1.5 })
+      // Gediz Deltası Ramsar Sulak Alanı (Çiğli - Menemen kıyı hattı)
+      L.polygon(
+        [
+          [38.562, 26.885],
+          [38.550, 26.945],
+          [38.490, 26.960],
+          [38.465, 26.915],
+          [38.485, 26.865]
+        ],
+        { color: "#38ef7d", fillColor: "#38ef7d", fillOpacity: 0.16, weight: 1.5 }
+      ).bindTooltip("Gediz Deltası Ramsar Sulak Alanı", { sticky: true }),
+
+      // Foça Kıyı & Deniz Çayırları (Posidonia oceanica) Koruma Bölgesi
+      L.circle([38.672, 26.742], {
+        radius: 2200,
+        color: "#22d3ee",
+        fillColor: "#22d3ee",
+        fillOpacity: 0.18,
+        weight: 1.5
+      }).bindTooltip("Foça Deniz Çayırları (Posidonia oceanica)", { sticky: true })
     ]).addTo(map);
 
     overlayGroups.circulation = L.layerGroup([
-      L.polyline([[38.65, 26.78], [38.54, 26.86], [38.45, 26.96], [38.44, 27.10]], {
-        color: "#00d4ff",
-        weight: 2.5,
-        dashArray: "6, 8",
-        opacity: 0.85
-      })
+      // Dış Körfez -> Yenikale Geçidi -> İç Körfez (Karşıyaka) su sirkülasyonu
+      L.polyline(
+        [
+          [38.660, 26.770],
+          [38.560, 26.835],
+          [38.465, 26.920],
+          [38.425, 27.015],
+          [38.452, 27.105]
+        ],
+        {
+          color: "#00d4ff",
+          weight: 2.5,
+          dashArray: "6, 8",
+          opacity: 0.9
+        }
+      ).bindTooltip("İç–Dış Körfez Su Sirkülasyon Hattı", { sticky: true })
     ]).addTo(map);
 
     overlayGroups.audioStops = L.layerGroup().addTo(map);
 
     Object.keys(DISTRICT_DATA).forEach((key) => {
       const d = DISTRICT_DATA[key];
+
+      // İlçe ana noktası (mavi)
       const marker = L.circleMarker(d.coords, {
         radius: 8,
         fillColor: "#00d4ff",
         color: "#ffffff",
         weight: 2,
         opacity: 1,
-        fillOpacity: 0.9
-      }).addTo(map);
+        fillOpacity: 0.95
+      })
+        .bindTooltip(`${d.name} · ${d.tag}`, { direction: "top" })
+        .addTo(map);
 
       marker.on("click", () => selectDistrict(key, true));
 
-      const audioMarker = L.circleMarker([d.coords[0] + 0.012, d.coords[1] + 0.012], {
-        radius: 5,
-        fillColor: "#38ef7d",
-        color: "#030b17",
+      // Bilimsel Podcast Durağı (MOR - lejant ile birebir aynı renk)
+      const audioMarker = L.circleMarker([d.coords[0] + 0.011, d.coords[1] + 0.011], {
+        radius: 6,
+        fillColor: "#a78bfa",
+        color: "#ffffff",
         weight: 1.5,
+        opacity: 1,
         fillOpacity: 0.95
-      }).addTo(overlayGroups.audioStops);
+      })
+        .bindTooltip(`🎧 ${d.audio.episode}`, { direction: "top" })
+        .addTo(overlayGroups.audioStops);
+
       audioMarker.on("click", () => selectDistrict(key, true));
     });
   }
