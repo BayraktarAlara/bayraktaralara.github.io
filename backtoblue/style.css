@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI STYLE.CSS (DÜZELTİLMİŞ)
+   BACK TO BLUE — TAM KAPSAMLI STYLE.CSS (GÜNCEL)
    ========================================================= */
 
 :root {
@@ -28,10 +28,16 @@
   padding: 0;
 }
 
-/* Mobil menü ve gizli alanların masaüstünde açılmasını kesin olarak engeller */
+/* Mobil menü ve gizli alanların masaüstünde açılmasını kesin engeller */
 [hidden],
 .mobile-nav[hidden] {
   display: none !important;
+}
+
+@media (min-width: 769px) {
+  .mobile-nav {
+    display: none !important;
+  }
 }
 
 html {
