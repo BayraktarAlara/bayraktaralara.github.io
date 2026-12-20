@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (KESİN ÇÖZÜMLÜ)
+   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (OPENSTREETMAP)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -355,8 +355,9 @@ function initInteractiveMap() {
       zoomControl: false
     });
 
-    streetLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO"
+    // API anahtarı gerektirmeyen OpenStreetMap katmanı
+    streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors"
     }).addTo(map);
 
     satelliteLayer = L.tileLayer(
