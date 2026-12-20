@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (MOR PODCAST DURAKLI)
+   BACK TO BLUE — TAM KAPSAMLI SCRIPT.JS (GÜNCEL)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -93,13 +93,15 @@ function showToast(message) {
 }
 
 /* ---------------------------------------------------------
-   2. HERO OKYANUS & DALGA ANİMASYONU (CANVAS)
+   2. HERO OKYANUS & TIKLAYINCA SU DAMLACIĞI ANİMASYONU
    --------------------------------------------------------- */
 function initOceanCanvas() {
   const canvas = document.getElementById("oceanCanvas");
+  const hero = document.getElementById("top") || canvas?.parentElement;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   let w, h, t = 0;
+  let ripples = [];
 
   function resize() {
     w = canvas.width = canvas.offsetWidth || window.innerWidth;
@@ -108,6 +110,17 @@ function initOceanCanvas() {
 
   resize();
   window.addEventListener("resize", resize);
+
+  // Tıklayınca su damlacığı / dalga halkası oluştur
+  (hero || window).addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    ripples.push({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      r: 4,
+      alpha: 0.78
+    });
+  });
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
@@ -134,6 +147,19 @@ function initOceanCanvas() {
       ctx.fillStyle = layer.color;
       ctx.fill();
     });
+
+    // Su damlacığı halkalarını çiz
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      rp.r += 2.6;
+      rp.alpha -= 0.015;
+      if (rp.alpha <= 0) ripples.splice(i, 1);
+    }
 
     requestAnimationFrame(draw);
   }
@@ -355,7 +381,7 @@ function initInteractiveMap() {
       zoomControl: false
     });
 
-    // API anahtarı gerektirmeyen açık tema OpenStreetMap katmanı
+    // Açık tema OpenStreetMap katmanı
     streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors"
     }).addTo(map);
