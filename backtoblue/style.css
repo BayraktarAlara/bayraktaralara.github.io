@@ -1,5 +1,5 @@
 /* =========================================================
-   BACK TO BLUE — TAM KAPSAMLI STYLE.CSS (AÇIK TEMA HARİTA)
+   BACK TO BLUE — TAM KAPSAMLI STYLE.CSS (DÜZELTİLMİŞ)
    ========================================================= */
 
 :root {
@@ -13,6 +13,7 @@
   --accent-blue: #0077ff;
   --accent-green: #38ef7d;
   --accent-sky: #38bdf8;
+  --accent-purple: #a78bfa;
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
@@ -25,6 +26,12 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Mobil menü ve gizli alanların masaüstünde açılmasını kesin olarak engeller */
+[hidden],
+.mobile-nav[hidden] {
+  display: none !important;
 }
 
 html {
@@ -624,7 +631,7 @@ body {
 
 .layer-dot--eco { background: var(--accent-green); }
 .layer-dot--flow { background: var(--accent-cyan); }
-.layer-dot--audio { background: #a78bfa; }
+.layer-dot--audio { background: var(--accent-purple); }
 
 .izmir-real-map {
   position: relative;
@@ -716,7 +723,7 @@ body {
 
 .legend-swatch--eco { background: var(--accent-green); }
 .legend-swatch--flow { background: var(--accent-cyan); }
-.legend-swatch--audio { background: #a78bfa; }
+.legend-swatch--audio { background: var(--accent-purple); }
 
 /* Sağ İlçe Paneli */
 .district-tabs {
@@ -806,8 +813,8 @@ body {
 }
 
 .district-audio-card {
-  background: linear-gradient(135deg, rgba(0, 119, 255, 0.16), rgba(34, 211, 238, 0.08));
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(0, 119, 255, 0.12));
+  border: 1px solid rgba(167, 139, 250, 0.35);
   border-radius: var(--radius-md);
   padding: 16px;
   margin-bottom: 14px;
@@ -817,7 +824,7 @@ body {
   display: flex;
   justify-content: space-between;
   font-size: 0.76rem;
-  color: var(--accent-sky);
+  color: var(--accent-purple);
   margin-bottom: 6px;
 }
 
@@ -849,7 +856,7 @@ body {
 .audio-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
   transition: width 0.25s linear;
 }
 
