@@ -93,108 +93,83 @@ function showToast(message) {
 }
 
 /* ---------------------------------------------------------
-   2. HERO OKYANUS, İMLEÇ SU DAMLALARI & DALGA ANİMASYONU
+   2. HERO İMLEÇ SU DAMLALARI & DALGA ANİMASYONU (GARANTİ)
    --------------------------------------------------------- */
 function initOceanCanvas() {
-  const canvas = document.getElementById("oceanCanvas");
-  if (!canvas) return;
+  let canvas = document.getElementById("oceanCanvas");
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "oceanCanvas";
+    document.body.appendChild(canvas);
+  }
+
+  Object.assign(canvas.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    width: "100vw",
+    height: "100vh",
+    pointerEvents: "none",
+    zIndex: "9999"
+  });
+
   const ctx = canvas.getContext("2d");
-  let w, h, t = 0;
+  let w, h;
   let ripples = [];
   let droplets = [];
   let lastSpawn = 0;
 
   function resize() {
-    w = canvas.width = canvas.offsetWidth || window.innerWidth;
-    h = canvas.height = canvas.offsetHeight || window.innerHeight;
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
   }
 
   resize();
   window.addEventListener("resize", resize);
 
-  function spawnRippleAndDrops(clientX, clientY, isClick = false) {
-    const rect = canvas.getBoundingClientRect();
-    // İmleç canvas (hero) alanı dışındaysa çizme
-    if (
-      clientX < rect.left ||
-      clientX > rect.right ||
-      clientY < rect.top ||
-      clientY > rect.bottom
-    ) {
-      return;
-    }
+  function spawnRippleAndDrops(x, y, isClick = false) {
+    if (window.scrollY > window.innerHeight) return;
 
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-
-    // Genişleyen belirgin su halkası
     ripples.push({
       x,
       y,
       r: isClick ? 8 : 5,
-      speed: isClick ? 3.2 : 2.0,
-      alpha: isClick ? 0.9 : 0.65,
-      decay: isClick ? 0.014 : 0.016
+      speed: isClick ? 3.2 : 2.2,
+      alpha: isClick ? 0.9 : 0.7,
+      decay: isClick ? 0.014 : 0.018
     });
 
-    // Hareket eden su damlacıkları
     const count = isClick ? 10 : 3;
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const spd = isClick ? 1.4 + Math.random() * 2.5 : 0.6 + Math.random() * 1.4;
+      const spd = isClick ? 1.5 + Math.random() * 2.5 : 0.7 + Math.random() * 1.5;
       droplets.push({
         x,
         y,
         vx: Math.cos(angle) * spd,
-        vy: Math.sin(angle) * spd - (isClick ? 0.9 : 0.3),
+        vy: Math.sin(angle) * spd - (isClick ? 1.0 : 0.3),
         size: isClick ? 2.5 + Math.random() * 3.5 : 2 + Math.random() * 2.5,
-        alpha: 0.85,
-        decay: 0.015 + Math.random() * 0.01
+        alpha: 0.9,
+        decay: 0.016 + Math.random() * 0.01
       });
     }
   }
 
-  // Tüm pencere üzerinden dinle (yazıların/butonların üstündeyken de çalışır)
   window.addEventListener("mousemove", (e) => {
     const now = performance.now();
-    if (now - lastSpawn > 28) {
+    if (now - lastSpawn > 25) {
       lastSpawn = now;
       spawnRippleAndDrops(e.clientX, e.clientY, false);
     }
   });
 
-  // Tıklayınca daha büyük sıçrama
   window.addEventListener("click", (e) => {
     spawnRippleAndDrops(e.clientX, e.clientY, true);
   });
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    t += 0.012;
 
-    const layers = [
-      { amp: 24, freq: 0.004, speed: 1.0, color: "rgba(0, 119, 255, 0.16)", offset: 0.62 },
-      { amp: 18, freq: 0.006, speed: 1.4, color: "rgba(34, 211, 238, 0.12)", offset: 0.68 },
-      { amp: 14, freq: 0.008, speed: 1.8, color: "rgba(56, 189, 248, 0.10)", offset: 0.74 }
-    ];
-
-    layers.forEach((layer) => {
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 12) {
-        const y =
-          h * layer.offset +
-          Math.sin(x * layer.freq + t * layer.speed) * layer.amp +
-          Math.cos(x * layer.freq * 0.6 - t * 0.7) * (layer.amp * 0.45);
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fillStyle = layer.color;
-      ctx.fill();
-    });
-
-    // Su halkalarını çiz
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       ctx.beginPath();
@@ -207,7 +182,6 @@ function initOceanCanvas() {
       if (rp.alpha <= 0) ripples.splice(i, 1);
     }
 
-    // Su damlacıklarını çiz
     for (let i = droplets.length - 1; i >= 0; i--) {
       const d = droplets[i];
       ctx.beginPath();
@@ -441,7 +415,6 @@ function initInteractiveMap() {
       zoomControl: false
     });
 
-    // Açık tema OpenStreetMap katmanı
     streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors"
     }).addTo(map);
@@ -452,7 +425,6 @@ function initInteractiveMap() {
     );
 
     overlayGroups.ecoZone = L.layerGroup([
-      // Gediz Deltası Ramsar Sulak Alanı (Çiğli - Menemen kıyı hattı)
       L.polygon(
         [
           [38.562, 26.885],
@@ -464,7 +436,6 @@ function initInteractiveMap() {
         { color: "#38ef7d", fillColor: "#38ef7d", fillOpacity: 0.16, weight: 1.5 }
       ).bindTooltip("Gediz Deltası Ramsar Sulak Alanı", { sticky: true }),
 
-      // Foça Kıyı & Deniz Çayırları (Posidonia oceanica) Koruma Bölgesi
       L.circle([38.672, 26.742], {
         radius: 2200,
         color: "#22d3ee",
@@ -475,7 +446,6 @@ function initInteractiveMap() {
     ]).addTo(map);
 
     overlayGroups.circulation = L.layerGroup([
-      // Dış Körfez -> Yenikale Geçidi -> İç Körfez (Karşıyaka) su sirkülasyonu
       L.polyline(
         [
           [38.660, 26.770],
@@ -498,7 +468,6 @@ function initInteractiveMap() {
     Object.keys(DISTRICT_DATA).forEach((key) => {
       const d = DISTRICT_DATA[key];
 
-      // İlçe ana noktası (mavi)
       const marker = L.circleMarker(d.coords, {
         radius: 8,
         fillColor: "#00d4ff",
@@ -512,7 +481,6 @@ function initInteractiveMap() {
 
       marker.on("click", () => selectDistrict(key, true));
 
-      // Bilimsel Podcast Durağı (MOR - #a78bfa)
       const audioMarker = L.circleMarker([d.coords[0] + 0.011, d.coords[1] + 0.011], {
         radius: 7,
         fillColor: "#a78bfa",
